@@ -619,7 +619,48 @@ def is_english(text,t):
     print("not english---->   ", text[:120])
     return False
 
+def is_BTP(text,t):
+    """Ask gemma whether the text is btp. True / False."""
+    text = (text or "").strip()
+    t=1 if t>1 else t
+    if not text:
+        return True
 
+    try:
+        response = client.chat.completions.create(
+            model="gemma3:4b", #"gemma3:4b" if OLLAMA google/gemma-3-4b-it" IF OPENROUTER
+            messages=[
+                {"role": "system", "content":
+                    "Decide whether the article is about Travaux Publics (public works) in the BTP sector."
+                    "Answer only YES or NO."
+                    "YES if its main subject is infrastructure or networks: roads and highways (routes,"
+                    "autoroutes), bridges and tunnels (ponts, tunnels), railways and tramways (voies ferrées),"
+                    "water and sewer networks (réseaux d'eau, assainissement), electrical and telecom networks"
+                    "(réseaux électriques, fibre), earthworks (terrassement), dams, ports, canals, civil"
+                    "engineering (génie civil), public works companies, the FNTP, infrastructure tenders,"
+                    "or public works regulation and market data."
+                    "NO if its main subject is Bâtiment (construction or renovation of buildings such as"
+                    "housing, offices, schools, hospitals or factories, interior trades, real estate, the FFB)"
+                    "or anything outside the BTP sector."
+                    "Judge by the type of structure, not the client: a public school → NO, a private access"
+                    "road → YES. If the article covers both, answer YES only if public works is its main subject."
+                    "Nothing else, no explanation."},
+                {"role": "user", "content": text[:800]},
+            ],
+            temperature=0.0+t,
+            max_tokens=5,
+            timeout=180.0
+        )
+        answer = (response.choices[0].message.content or "").strip().upper()
+    except Exception as exc:
+        print(f"    ! language check failed: {type(exc).__name__}: {exc}")
+        return True                       # on failure, assume English and move on
+
+    if answer.startswith("Y"):
+        return True
+
+    print("not english---->   ", text[:120])
+    return False
 
 def translate(content,t):
     response = None
@@ -696,6 +737,16 @@ with open("newsletter.json", "r", encoding="utf-8") as file:
 
 default_category="others"
 sleepSeconds=0
+############################################## BTP FILTRE ###########################################################################
+for i, article in enumerate(articles):
+    answer=is_BTP(article.get("summary", ""),0)
+    if answer:
+        summary=article["summary"]
+        print(f"i found [BTP] {summary[:150]}...")
+        articles.pop(i)
+
+
+#####################################################################################################################################
 for i, article in enumerate(articles):
     #article["anchor_id"] = f"art_{i}"    
     time.sleep(sleepSeconds)
