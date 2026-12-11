@@ -625,7 +625,6 @@ def is_BTP(text,t):
     t=1 if t>1 else t
     if not text:
         return True
-
     try:
         response = client.chat.completions.create(
             model="gemma3:4b", #"gemma3:4b" if OLLAMA google/gemma-3-4b-it" IF OPENROUTER
@@ -742,7 +741,7 @@ for i, article in enumerate(articles):
     answer=is_BTP(article.get("summary", ""),0)
     if answer:
         summary=article["summary"]
-        print(f"i found [BTP] {summary[:150]}...")
+        print(f"i found [BTP] \n {summary}...")
         articles.pop(i)
 
 
