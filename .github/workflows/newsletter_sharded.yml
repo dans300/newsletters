@@ -290,13 +290,12 @@ jobs:
           set -euo pipefail
           mkdir -p site
           PDF=$(ls -t output/*.pdf | head -1)
-          STAMP=$(date +%Y-%m-%d)
-          cp "$PDF" "site/newsletter-$STAMP.pdf"
+          cp "$PDF" "site/latest.pdf"
           cat > site/index.html <<HTML
           <!doctype html><meta charset="utf-8">
-          <meta http-equiv="refresh" content="0; url=newsletter-$STAMP.pdf">
+          <meta http-equiv="refresh" content="0; url=latest.pdf">
           <title>Construction newsletter</title>
-          <p><a href="newsletter-$STAMP.pdf">Open the latest newsletter</a></p>
+          <p><a href="latest.pdf">Open the latest newsletter</a></p>
           HTML
           ls -la site/
 
