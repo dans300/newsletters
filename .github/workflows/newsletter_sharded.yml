@@ -2,9 +2,9 @@ name: Version-Firecrawl+ollamaLocal-Sharded-V6
 
 on:
   schedule:
-    - cron: '0 0 * * 1'    # Mon 00:00 UTC  (02:00 Paris summer / 01:00 winter)
-    - cron: '0 2 * * 1'    # Mon 02:00 UTC  retry
-    - cron: '0 4 * * 1'    # Mon 04:00 UTC  retry
+    - cron: '23 0 * * 1'    # Mon 00:00 UTC  (02:00 Paris summer / 01:00 winter)
+    - cron: '14 2 * * 1'    # Mon 02:00 UTC  retry
+    - cron: '17 4 * * 1'    # Mon 04:00 UTC  retry
   workflow_dispatch:
 
 concurrency:
