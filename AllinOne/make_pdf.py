@@ -123,8 +123,8 @@ from reportlab.lib.units import inch
 import time
 from collections import Counter
 import re
-today = date.today().strftime("%B %d, %Y")
 
+today = date.today().strftime("%Y-%m-%d")
 
 
 grouped = defaultdict(list)
